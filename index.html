@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; overflow: hidden; }
+        .card { background: #1e293b; border: 1px solid #334155; padding: 32px; border-radius: 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); z-index: 10; margin: auto; }
+        h2 { font-weight: 600; font-size: 1.25rem; margin-bottom: 8px; color: #f1f5f9; }
+        p { color: #94a3b8; font-size: 0.9rem; line-height: 1.5; margin-bottom: 24px; }
+        input { width: 100%; padding: 12px 16px; background: #0f172a; border: 1px solid #334155; border-radius: 12px; color: #fff; font-size: 0.95rem; outline: none; text-align: center; margin-bottom: 12px; transition: 0.2s; }
+        input:focus { border-color: #38bdf8; }
+        button { width: 100%; padding: 12px; background: #38bdf8; color: #0f172a; border: none; border-radius: 12px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #7dd3fc; }
+        .hidden { display: none; }
+        .error { color: #fb7185; font-size: 0.8rem; margin-bottom: 12px; display: none; }
+        .content { color: #e2e8f0; font-size: 0.95rem; line-height: 1.6; text-align: left; background: #0f172a; padding: 16px; border-radius: 12px; border: 1px solid #334155; white-space: pre-line; margin-top: 15px; max-height: 60vh; overflow-y: auto; }
+        
+        .heart { position: fixed; font-size: 20px; animation: float 4s linear; z-index: 1; pointer-events: none; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="card" id="lockCard">
+        <h2>Pesan Terkunci</h2>
+        <p>Masukkan kata sandi untuk membuka pesan ini.</p>
+        <input type="password" id="passInput" placeholder="Password...">
+        <div class="error" id="errorMsg">Password salah. Coba lagi ya!</div>
+        <button onclick="unlock()">Buka Pesan</button>
+    </div>
+    <div class="card hidden" id="secretCard">
+        <h2>Special For You ✨</h2>
+        
+        <audio id="bgMusic" loop src="https://files.catbox.moe/yhp2y3.mp3"></audio>
+        <div class="content" id="message">
+Happy 5th monthiversary, sayang
+Hari ini aku cuma mau meluangkan waktu buat bener bener mengapresiasi kamu and semua tentang kamu. aku mau bbe tauu, aku kagum banget sama perjalanan yg udh kita lalui sejauh ini, aku bangga liat gimana kamu berproses, gimana kamu menyikapi hidup, gimana kmu alwys berusaha buat hubungan kita, gimanaa kamu bikin aku always ngerasa tenang, aman dan gimana perubahan baik setiap hari nya di hubungan kita tapi aku cuma buat hubungan kita tapi juga buat diri bbee sendiri.
+ohh iya aku always sukaa tiap kali bbe happy, senyum. senyum bbe itu punya energi aneh yg bisa langsung bikin hari hati aku cerah!! seburuk apapun situasi yg lagi bbe hadapi tolong jangan pernah bosen buat senyum your smile is my favorite every day.
+sayanggg di usia hubungan kita yg ke 5bulan ini aku berharap kita berdua bisa terus konsisten, konsisten buat saling sayangg, saling jagaa, salinggg menghargai perasaan satu sama lain, dan yg paling penting mau sama sama belajar, aku paham kita berdua jauh dari kata sempurna dan bakal ada aja proses belajarnya, ada aja cobaan atau halangan kedepannya tapi aku mau kita lewatin itu bareng yaaa saling koridor, saling nurunin gengsi dan terus tumbuh jadi pribadi yg lebih baik dari kmren.
+satu hal yg penting aku mau ingetin ke bbee, tolongg jangan lupa buat selalu mentingin diri kamu sendiri dulu, dunia kmu luas sayangg, dunia kmu bukan cuma tentang aku, semua yg kmu lakuin, kesehatan kmu, kebahagiaan kmu, cita cita dan ruang buat diri kmu sendiri itu penting banget. aku di sini ada buat dukung kmu ngejar semua itu bukan buat ngekang atau menyita seluruh hidup kmuu, jadi tetap jadi diri kamu, kejar apa yg kmu sukaa dan rawat diri kamu baikk baikk yaaa.
+Terimakasih yaa sudah hadir dan milih buat jalan bareng aku sejauh ini, aku bersyukur banget bareng bbee, I am so incredibly proud of you, of who you are, and of everything you do. Thank you for being my favorite person, my safe space, and my biggest joy. I believe in you, always and forever!.
+        </div>
+    </div>
+    <script>
+        const PASSWORD_BENAR = "16326";
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            const hearts = ["❤️", "💖", "💝", "💗"];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            heart.style.fontSize = Math.random() * 10 + 15 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+        function unlock() {
+            const input = document.getElementById("passInput").value;
+            const audio = document.getElementById("bgMusic");
+            
+            if (input === PASSWORD_BENAR) {
+                document.getElementById("lockCard").classList.add("hidden");
+                document.getElementById("secretCard").classList.remove("hidden");
+                
+                if (audio) {
+                    audio.play().catch(e => console.log("Audio deferred"));
+                }
+                
+                setInterval(createHeart, 400);
+            } else {
+                document.getElementById("errorMsg").style.display = "block";
+                document.getElementById("passInput").value = "";
+            }
+        }
+    </script>
+</body>
+          </html>
+          
